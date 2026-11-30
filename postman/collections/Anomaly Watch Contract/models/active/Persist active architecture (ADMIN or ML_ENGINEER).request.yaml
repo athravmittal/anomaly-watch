@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models/active"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "model": "lstm"
+    }
+settings: {}
+examples: ./.resources/Persist active architecture (ADMIN or ML_ENGINEER).resources/examples
+order: 2000

@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/detection/status"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Scoring job state.resources/examples
+order: 2000

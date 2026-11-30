@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models/train"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "epochs": 5,
+      "hidden": 1672,
+      "batchSize": 6498,
+      "seed": 4460,
+      "learningRate": 1062.5456413254142,
+      "layers": 2753,
+      "dropout": 3347.976068034768
+    }
+settings: {}
+examples: ./.resources/Start real asynchronous training (ADMIN or ML_ENGINEER).resources/examples
+order: 1000

@@ -1,0 +1,19 @@
+$kind: http-request
+name: Queue day 5/10/20 source-to-target transfer study
+description: ""
+url: "{{baseUrl}}/experiments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "architecture": "string",
+      "epochs": 1351,
+      "seed": 5278
+    }
+settings: {}
+examples: ./.resources/Queue day 5-10-20 source-to-target transfer study.resources/examples
+order: 2000

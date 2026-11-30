@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models/active"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Persisted active architecture.resources/examples
+order: 1000

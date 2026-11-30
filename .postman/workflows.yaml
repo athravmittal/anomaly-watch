@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../postman/specs/backend.openapi.json
+      collection: ../postman/collections/Anomaly Watch Contract

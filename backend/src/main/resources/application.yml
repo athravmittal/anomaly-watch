@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/anomalywatch}
+    username: ${DB_USER:anomalywatch}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 1GB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt-secret: ${JWT_SECRET}
+  ml-url: ${ML_URL:http://localhost:8000}
+  ml-key: ${ML_SERVICE_KEY}
+  data-dir: ${DATA_DIR:../data}
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  cookie-secure: ${COOKIE_SECURE:false}
+  demo-mode: ${DEMO_MODE:true}
+  seed-password: ${DEV_SEED_PASSWORD:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+logging:
+  structured:
+    format:
+      console: ecs

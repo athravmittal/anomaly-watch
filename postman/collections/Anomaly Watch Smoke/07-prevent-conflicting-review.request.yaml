@@ -1,0 +1,22 @@
+$kind: http-request
+name: 'Prevent conflicting review'
+order: 7000
+method: POST
+url: '{{base_url}}/feedback'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "sessionId": "{{test_session}}",
+      "decision": "DISMISSED"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 409', () => pm.response.to.have.status(409));

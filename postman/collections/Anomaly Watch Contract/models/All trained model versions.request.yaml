@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/All trained model versions.resources/examples
+order: 1000

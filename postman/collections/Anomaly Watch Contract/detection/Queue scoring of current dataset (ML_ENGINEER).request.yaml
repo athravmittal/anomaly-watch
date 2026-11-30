@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/detection/score"
+method: POST
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Queue scoring of current dataset (ML_ENGINEER).resources/examples
+order: 1000

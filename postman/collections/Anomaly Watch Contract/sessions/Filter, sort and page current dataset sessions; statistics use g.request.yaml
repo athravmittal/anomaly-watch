@@ -1,0 +1,55 @@
+$kind: http-request
+name: Filter, sort and page current dataset sessions; statistics use ground-truth FPR
+description: ""
+url: "{{baseUrl}}/sessions?model=string&threshold=2688.601240515709&status=string&search=string&page=6308&size=6308&sort=string&direction=string&from=string&to=string&user=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: model
+    value: string
+    disabled: false
+    description: lstm, transformer or hybrid
+  - key: threshold
+    value: "2688.601240515709"
+    disabled: false
+    description: Inclusive score cutoff [0,1]
+  - key: status
+    value: string
+    disabled: false
+    description: PENDING, CONFIRMED, DISMISSED
+  - key: search
+    value: string
+    disabled: false
+    description: Session ID or user ID
+  - key: page
+    value: "6308"
+    disabled: false
+    description: Zero-based page
+  - key: size
+    value: "6308"
+    disabled: false
+    description: 1..100
+  - key: sort
+    value: string
+    disabled: false
+    description: score, date or id
+  - key: direction
+    value: string
+    disabled: false
+    description: asc or desc
+  - key: from
+    value: string
+    disabled: false
+    description: ISO date inclusive
+  - key: to
+    value: string
+    disabled: false
+    description: ISO date inclusive
+  - key: user
+    value: string
+    disabled: false
+    description: Exact user ID
+settings: {}
+examples: ./.resources/Filter, sort and page current dataset sessions; statistics use g.resources/examples
+order: 1000

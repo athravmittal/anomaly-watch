@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/configuration"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "inactivityMinutes": 6892,
+      "timezone": "string"
+    }
+settings: {}
+examples: ./.resources/Update session inactivity window and source timezone (ADMIN).resources/examples
+order: 2000

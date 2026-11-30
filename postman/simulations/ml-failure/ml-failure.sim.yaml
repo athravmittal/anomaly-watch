@@ -1,0 +1,8 @@
+simulation: ml-failure
+routing: path
+mocks:
+  - name: ML training submission failure
+    routeKey: ml
+    origin:
+      - ml
+    path: postman/mocks/ml-error

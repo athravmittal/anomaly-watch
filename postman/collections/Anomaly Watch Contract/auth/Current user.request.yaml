@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Current user.resources/examples
+order: 3000

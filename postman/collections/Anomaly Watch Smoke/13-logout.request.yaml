@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Logout'
+order: 13000
+method: POST
+url: '{{base_url}}/auth/logout'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));

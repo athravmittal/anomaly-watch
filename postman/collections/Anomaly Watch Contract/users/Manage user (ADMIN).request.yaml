@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/users"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "string",
+      "displayName": "string",
+      "roles": [
+        "ADMIN",
+        "ANALYST"
+      ],
+      "password": "string",
+      "enabled": true
+    }
+settings: {}
+examples: ./.resources/Manage user (ADMIN).resources/examples
+order: 2000

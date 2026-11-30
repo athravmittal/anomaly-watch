@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Session evidence'
+order: 5000
+method: GET
+url: '{{base_url}}/sessions/{{test_session}}'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Chronological event evidence', () => {const d=pm.response.json(); pm.expect(d.events.length).to.be.above(0); pm.expect(d.explanation).to.be.a('string'); for(let i=1;i<d.events.length;i++)pm.expect(Date.parse(d.events[i].timestamp)).to.be.at.least(Date.parse(d.events[i-1].timestamp));});

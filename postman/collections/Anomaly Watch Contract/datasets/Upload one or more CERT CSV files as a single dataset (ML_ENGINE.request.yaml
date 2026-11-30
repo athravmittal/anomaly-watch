@@ -1,0 +1,21 @@
+$kind: http-request
+name: Upload one or more CERT CSV files as a single dataset (ML_ENGINEER)
+description: ""
+url: "{{baseUrl}}/datasets/upload"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: files
+      value: '["string","string"]'
+      description: "(Required) "
+    - type: text
+      key: name
+      value: string
+settings: {}
+examples: ./.resources/Upload one or more CERT CSV files as a single dataset (ML_ENGINE.resources/examples
+order: 3000

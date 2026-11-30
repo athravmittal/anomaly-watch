@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/audit"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Filterable chronological audit history (ADMIN).resources/examples
+order: 1000

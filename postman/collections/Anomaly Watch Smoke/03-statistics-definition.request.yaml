@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Statistics definition'
+order: 3000
+method: GET
+url: '{{base_url}}/sessions/statistics'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('FPR uses labelled normals', () => {const d=pm.response.json(); pm.expect(d.fprDefinition).to.include('FP / (FP + TN)'); if(d.labelledNormals>0) pm.expect(d.fpr).to.be.closeTo(d.falsePositives/d.labelledNormals, 1e-9);});

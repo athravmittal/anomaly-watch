@@ -1,0 +1,15 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/datasets/active"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "datasetId": "string"
+    }
+settings: {}
+examples: ./.resources/Select a processed dataset (ADMIN or ML_ENGINEER).resources/examples
+order: 4000

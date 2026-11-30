@@ -1,0 +1,9 @@
+localResources:
+  collections:
+    - ../postman/collections/Anomaly Watch Contract
+    - ../postman/collections/Anomaly Watch Smoke
+  specs:
+    - ../postman/specs/backend.openapi.json
+    - ../postman/specs/ml.openapi.json
+workspace:
+  id: ''

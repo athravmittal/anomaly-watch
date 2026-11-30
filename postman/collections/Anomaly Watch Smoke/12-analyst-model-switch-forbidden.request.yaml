@@ -1,0 +1,21 @@
+$kind: http-request
+name: 'Analyst model switch forbidden'
+order: 12000
+method: PUT
+url: '{{base_url}}/models/active'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "model": "lstm"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 403', () => pm.response.to.have.status(403));

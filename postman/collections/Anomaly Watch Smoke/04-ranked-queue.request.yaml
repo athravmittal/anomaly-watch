@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Ranked queue'
+order: 4000
+method: GET
+url: '{{base_url}}/sessions/ranked?threshold=0.6'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Scores ranked and bounded', () => {const s=pm.response.json().items; for(let i=0;i<s.length;i++){pm.expect(s[i].score).to.be.within(0.6,1); if(i)pm.expect(s[i-1].score).to.be.at.least(s[i].score);}});

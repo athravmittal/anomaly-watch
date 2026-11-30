@@ -1,0 +1,11 @@
+$kind: collection
+description: React talks only to this service. Errors contain message and timestamp. Dataset operations and training are asynchronous. No automatic security enforcement. Demo data is explicitly synthetic.
+variables:
+  baseUrl: http://localhost:8080/api/v1
+  bearerToken: ""
+auth:
+  - id: ac3165fa-a5af-40b1-81f7-5ab667315684
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{bearerToken}}"

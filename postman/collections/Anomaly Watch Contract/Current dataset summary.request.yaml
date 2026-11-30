@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/dashboard/overview"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Current dataset summary.resources/examples
+order: 9000

@@ -1,0 +1,25 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/datasets/:id/process"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: string
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "fieldMap": {
+        "key_0": "string",
+        "key_1": "string",
+        "key_2": "string"
+      }
+    }
+settings: {}
+examples: ./.resources/Queue preprocessing (ML_ENGINEER).resources/examples
+order: 2000

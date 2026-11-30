@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/sessions?model=string&threshold=2688.601240515709&status=string&search=string&page=6308&size=6308&sort=string&direction=string&from=string&to=string&user=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    model: string
+    threshold: "2688.601240515709"
+    status: string
+    search: string
+    page: "6308"
+    size: "6308"
+    sort: string
+    direction: string
+    from: string
+    to: string
+    user: string
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 6000

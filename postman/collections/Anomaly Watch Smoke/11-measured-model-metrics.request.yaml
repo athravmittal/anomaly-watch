@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Measured model metrics'
+order: 11000
+method: GET
+url: '{{base_url}}/models/comparison'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Three genuinely trained models', () => {const m=pm.response.json().models;pm.expect(m).to.have.lengthOf(3);m.forEach(v=>{pm.expect(v.status).to.eql('TRAINED');pm.expect(v.metrics.trainingLoss.length).to.be.above(0);});});

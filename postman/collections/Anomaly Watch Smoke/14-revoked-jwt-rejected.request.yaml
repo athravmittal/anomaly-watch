@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Revoked JWT rejected'
+order: 14000
+method: GET
+url: '{{base_url}}/auth/me'
+headers:
+  - key: Authorization
+    value: 'Bearer {{analyst_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 401', () => pm.response.to.have.status(401));

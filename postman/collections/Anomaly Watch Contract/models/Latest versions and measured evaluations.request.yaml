@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models/comparison"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Latest versions and measured evaluations.resources/examples
+order: 2000

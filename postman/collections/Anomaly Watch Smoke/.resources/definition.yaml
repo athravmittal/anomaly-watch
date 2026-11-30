@@ -1,0 +1,5 @@
+$kind: collection
+name: Anomaly Watch Smoke
+variables:
+  - key: base_url
+    value: 'http://localhost:8080/api/v1'

@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/users/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: string
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "username": "string",
+      "displayName": "string",
+      "roles": [
+        "ADMIN",
+        "ANALYST"
+      ],
+      "password": "string",
+      "enabled": true
+    }
+settings: {}
+examples: ./.resources/Manage user (ADMIN).resources/examples
+order: 3000

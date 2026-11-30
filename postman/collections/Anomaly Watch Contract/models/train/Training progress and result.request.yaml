@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/models/train/:jobId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: jobId
+    value: string
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/Training progress and result.resources/examples
+order: 2000

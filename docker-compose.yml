@@ -1,0 +1,83 @@
+name: anomaly-watch
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: anomalywatch
+      POSTGRES_USER: ${DB_USER:-anomalywatch}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run scripts/configure.py first}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d anomalywatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  storage-init:
+    image: alpine:3.21
+    user: root
+    command: ["sh", "-c", "mkdir -p /data/raw /data/processed /artifacts && chown -R 1000:2000 /data /artifacts && chmod -R 0770 /data /artifacts"]
+    volumes:
+      - data:/data
+      - artifacts:/artifacts
+  ml:
+    build: ./ml-service
+    environment:
+      DATA_DIR: /data
+      ARTIFACT_DIR: /artifacts
+      ML_SERVICE_KEY: ${ML_SERVICE_KEY:?Run scripts/configure.py first}
+      DEMO_MODE: ${DEMO_MODE:-true}
+    volumes:
+      - data:/data
+      - artifacts:/artifacts
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/anomalywatch
+      DB_USER: ${DB_USER:-anomalywatch}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Run scripts/configure.py first}
+      ML_URL: http://ml:8000
+      ML_SERVICE_KEY: ${ML_SERVICE_KEY}
+      DATA_DIR: /data
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      DEV_SEED_PASSWORD: ${DEV_SEED_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - data:/data
+    depends_on:
+      database:
+        condition: service_healthy
+      ml:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 20
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  postgres-data:
+  data:
+  artifacts:

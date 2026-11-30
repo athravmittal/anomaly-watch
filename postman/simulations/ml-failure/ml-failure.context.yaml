@@ -1,0 +1,16 @@
+purpose:
+  stands_in_for: Local FastAPI ML service at the training submission boundary.
+  unblocks: Verify the real Java backend returns a recoverable 503 and does not create a misleading successful job when ML returns 500.
+assumptions:
+  - id: training-submission-failure
+    status: supported
+    claim: An HTTP 500 from ML during training submission produces backend HTTP 503 before a local job is created.
+    reason: The real Java backend returned HTTP 503 for the injected HTTP 500 and PostgreSQL jobs remained at five rows before and after the attempt.
+    verification: On 2026-11-03, a separate real Spring Boot instance used the local Postman simulation. Its authenticated POST /api/v1/models/train returned 503 with ML service failed. Simulation NDJSON recorded POST /ml/train with 500. No job row was inserted. This verifies this submission failure path, not every possible timeout or partial completion.
+    source: backend/src/main/java/com/anomalywatch/client/MlClient.java; backend/src/main/java/com/anomalywatch/service/JobService.java; postman/mocks/ml-error/default.js
+    updated_at: '2026-11-03'
+fingerprints:
+  - id: initial-local-source
+    date: '2026-11-03'
+    commit: uncommitted-new-project
+    cli: '1.76.0'
